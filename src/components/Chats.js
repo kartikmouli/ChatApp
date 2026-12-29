@@ -9,6 +9,8 @@ import moment from 'moment-timezone';
 
 moment.tz.setDefault('Asia/Kolkata');
 
+const PROJECT_ID = process.env.REACT_APP_CHAT_ENGINE_PROJECT_ID;
+
 const Chats = () => {
     const history = useHistory();
     const { user } = useAuth();
@@ -40,7 +42,7 @@ const Chats = () => {
         try {
             const response = await axios.get(`https://api.chatengine.io/chats/`, {
                 headers: {
-                    "Project-ID": "REMOVED",
+                    "Project-ID": PROJECT_ID,
                     "User-Name": user.email,
                     "User-Secret": user.uid,
                 },
@@ -52,7 +54,7 @@ const Chats = () => {
                     `https://api.chatengine.io/chats/${chat.id}/messages/`,
                     {
                         headers: {
-                            "Project-ID": "REMOVED",
+                            "Project-ID": PROJECT_ID,
                             "User-Name": user.email,
                             "User-Secret": user.uid,
                         },
@@ -94,7 +96,7 @@ const Chats = () => {
 
         axios.get("https://api.chatengine.io/users/me", {
             headers: {
-                projectId: "REMOVED",
+                projectId: PROJECT_ID,
                 "user-name": user.email,
                 "user-secret": user.uid,
             },
@@ -115,7 +117,7 @@ const Chats = () => {
                         axios.post(
                             'https://api.chatengine.io/users/',
                             formData,
-                            { headers: { "private-key": "REMOVED" } }
+                            { headers: { "private-key": process.env.REACT_APP_CHAT_ENGINE_PRIVATE_KEY } }
                         )
                             .then(() => setLoading(false))
                             .catch((error) => console.log(error));
@@ -143,7 +145,7 @@ const Chats = () => {
             </div>
             <ChatEngine
                 height="calc(100vh - 66px)"
-                projectID="REMOVED"
+                projectID={PROJECT_ID}
                 userName={user.email}
                 userSecret={user.uid}
                 offset={6}
